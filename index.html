@@ -17,10 +17,12 @@
 :root {
   --bg: #080d1c;
   --surface: #111a30;
+  --surface-light: #17233e;
   --text: #f5f7ff;
   --muted: #a4afc8;
   --blue: #39aaff;
   --purple: #9874ff;
+  --border: #273652;
 }
 
 html {
@@ -32,23 +34,26 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
+  font-size: 15px;
 }
 
 .container {
-  width: min(1100px, 90%);
+  width: min(1080px, 90%);
   margin: auto;
 }
+
+/* Header */
 
 header {
   border-bottom: 1px solid #26314a;
   position: sticky;
   top: 0;
-  background: rgba(8,13,28,.96);
+  background: rgba(8,13,28,.97);
   z-index: 10;
 }
 
 nav {
-  min-height: 75px;
+  min-height: 70px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -56,8 +61,9 @@ nav {
 }
 
 .logo {
-  font-size: 26px;
+  font-size: 23px;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -66,8 +72,9 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 25px;
+  gap: 23px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 a {
@@ -77,7 +84,8 @@ a {
 
 .nav-links a {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+  transition: .2s;
 }
 
 .nav-links a:hover {
@@ -94,19 +102,28 @@ button {
   border-radius: 20px;
   background: transparent;
   color: white;
-  padding: 7px 16px;
+  padding: 6px 14px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
+.lang:hover {
+  border-color: var(--blue);
+}
+
+/* Hero */
+
 .hero {
-  min-height: 520px;
+  min-height: 440px;
   display: flex;
   align-items: center;
-  padding: 80px 0;
-  background: radial-gradient(
-    ellipse at 85% 40%,
-    #20205b 0%,
-    transparent 35%
-  );
+  padding: 75px 0;
+  background:
+    radial-gradient(
+      ellipse at 85% 40%,
+      #20205b 0%,
+      transparent 38%
+    );
 }
 
 .hero-content {
@@ -115,17 +132,19 @@ button {
 
 .tag {
   color: #77caff;
-  font-size: 14px;
+  font-size: 12px;
+  letter-spacing: .5px;
   border: 1px solid #245b8d;
   border-radius: 20px;
   display: inline-block;
-  padding: 5px 15px;
-  margin-bottom: 25px;
+  padding: 5px 13px;
+  margin-bottom: 22px;
 }
 
 h1 {
-  font-size: clamp(42px, 7vw, 72px);
-  line-height: 1.15;
+  font-size: clamp(30px, 4.5vw, 48px);
+  line-height: 1.25;
+  font-weight: 700;
   margin-bottom: 18px;
 }
 
@@ -138,21 +157,25 @@ h1 {
 
 .hero p {
   color: var(--muted);
-  font-size: 18px;
-  max-width: 650px;
-  margin-bottom: 30px;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 620px;
+  margin-bottom: 27px;
 }
 
 .actions {
   display: flex;
-  gap: 15px;
+  gap: 13px;
   flex-wrap: wrap;
 }
 
-.primary, .secondary {
-  padding: 12px 23px;
+.primary,
+.secondary {
+  padding: 10px 21px;
   border-radius: 25px;
   display: inline-block;
+  font-size: 13px;
+  transition: .2s;
 }
 
 .primary {
@@ -160,77 +183,105 @@ h1 {
   color: white;
 }
 
+.primary:hover {
+  opacity: .85;
+  transform: translateY(-2px);
+}
+
 .secondary {
   border: 1px solid #65718d;
 }
 
+.secondary:hover {
+  border-color: var(--blue);
+}
+
+/* Sections */
+
 section {
-  padding: 75px 0;
+  padding: 65px 0;
 }
 
 .section-title {
-  font-size: 32px;
-  margin-bottom: 12px;
+  font-size: 27px;
+  margin-bottom: 8px;
 }
 
 .section-subtitle {
   color: var(--muted);
-  margin-bottom: 35px;
+  font-size: 14px;
+  margin-bottom: 30px;
 }
+
+/* Skills */
 
 .skills {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .skill {
   background: var(--surface);
-  border: 1px solid #273652;
-  padding: 12px 22px;
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 9px 18px;
+  border-radius: 10px;
   color: #dce8ff;
+  font-size: 13px;
+  transition: .2s;
 }
+
+.skill:hover {
+  border-color: var(--blue);
+  background: var(--surface-light);
+}
+
+/* Projects */
 
 .projects {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .project {
   background: var(--surface);
-  border: 1px solid #273652;
-  border-radius: 16px;
-  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 23px;
   transition: .25s;
 }
 
 .project:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: var(--blue);
 }
 
 .project-icon {
-  font-size: 30px;
-  margin-bottom: 15px;
+  font-size: 27px;
+  margin-bottom: 13px;
 }
 
 .project h3 {
-  margin-bottom: 12px;
-  font-size: 19px;
+  margin-bottom: 10px;
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 .project p {
   color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 18px;
 }
 
 .project-tag {
   color: #80caff;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.8;
 }
+
+/* About */
 
 .about {
   background: #0e162a;
@@ -240,24 +291,38 @@ section {
 
 .about p {
   color: var(--muted);
-  max-width: 750px;
+  font-size: 15px;
+  line-height: 2;
+  max-width: 760px;
 }
+
+/* Contact */
 
 .contact-box {
   background: linear-gradient(120deg, #14254a, #242052);
   border: 1px solid #354c80;
-  padding: 40px;
-  border-radius: 20px;
+  padding: 35px;
+  border-radius: 18px;
 }
+
+.contact-box .section-subtitle {
+  margin-bottom: 18px;
+  line-height: 1.9;
+}
+
+/* Footer */
 
 footer {
   text-align: center;
   color: var(--muted);
-  padding: 30px;
-  font-size: 13px;
+  padding: 25px;
+  font-size: 12px;
+  border-top: 1px solid #202c44;
 }
 
-[dir="rtl"] {
+/* Persian language */
+
+[dir="rtl"] body {
   font-family: Tahoma, Arial, sans-serif;
 }
 
@@ -272,21 +337,56 @@ footer {
   flex-direction: row-reverse;
 }
 
+[dir="rtl"] .hero p {
+  text-align: right;
+}
+
+/* Mobile */
+
 @media(max-width: 750px) {
+  nav {
+    min-height: 65px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 12px;
+  }
+
   .nav-links {
-    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 12px 20px;
+    padding-bottom: 5px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 380px;
+    padding: 55px 0;
+  }
+
+  h1 {
+    font-size: clamp(28px, 7vw, 38px);
+  }
+
+  .hero p {
+    font-size: 14px;
   }
 
   .projects {
     grid-template-columns: 1fr;
-  }
-
-  .hero {
-    min-height: 440px;
+    gap: 15px;
   }
 
   section {
-    padding: 55px 0;
+    padding: 48px 0;
+  }
+
+  .section-title {
+    font-size: 24px;
   }
 
   .contact-box {
@@ -301,6 +401,7 @@ footer {
 <header>
 <div class="container">
 <nav>
+
   <div class="logo">Fereshte<span>.</span></div>
 
   <div class="nav-links">
@@ -312,6 +413,7 @@ footer {
   </div>
 
   <button class="lang" onclick="toggleLanguage()">EN / FA</button>
+
 </nav>
 </div>
 </header>
@@ -329,28 +431,31 @@ Automation & Technology
 </div>
 
 <h1>
-<span data-en="Hi, I'm Fereshte."
-data-fa="سلام، من فرشته هستم.">Hi, I'm Fereshte.</span>
-<br>
 <span class="gradient"
 data-en="Automation Developer"
-data-fa="توسعه‌دهنده اتوماسیون">Automation Developer</span>
+data-fa="توسعه‌دهنده اتوماسیون">
+Automation Developer
+</span>
 </h1>
 
 <p
-data-en="I build practical automation systems and connect tools to solve real business problems."
-data-fa="من سیستم‌های اتوماسیون کاربردی می‌سازم و ابزارهای مختلف را برای حل مسائل واقعی کسب‌وکارها به یکدیگر متصل می‌کنم.">
-I build practical automation systems and connect tools to solve real business problems.
+data-en="I build practical automation systems and connect digital tools to simplify workflows and solve real business problems."
+data-fa="سیستم‌های اتوماسیون کاربردی می‌سازم و ابزارهای دیجیتال را به هم متصل می‌کنم تا فرآیندهای کسب‌وکار ساده‌تر و مسائل واقعی حل شوند.">
+I build practical automation systems and connect digital tools to simplify workflows and solve real business problems.
 </p>
 
 <div class="actions">
 <a href="#projects" class="primary"
 data-en="Explore My Projects →"
-data-fa="مشاهده نمونه‌کارها ←">Explore My Projects →</a>
+data-fa="مشاهده نمونه‌کارها ←">
+Explore My Projects →
+</a>
 
 <a href="#contact" class="secondary"
 data-en="Contact Me"
-data-fa="ارتباط با من">Contact Me</a>
+data-fa="ارتباط با من">
+Contact Me
+</a>
 </div>
 
 </div>
@@ -361,7 +466,8 @@ data-fa="ارتباط با من">Contact Me</a>
 <div class="container">
 
 <h2 class="section-title"
-data-en="My Skills" data-fa="مهارت‌های من">My Skills</h2>
+data-en="My Skills"
+data-fa="مهارت‌های من">My Skills</h2>
 
 <p class="section-subtitle"
 data-en="Tools and technologies I work with."
@@ -385,35 +491,38 @@ Tools and technologies I work with.
 <div class="container">
 
 <h2 class="section-title"
-data-en="Featured Projects" data-fa="نمونه‌کارهای من">
+data-en="Featured Projects"
+data-fa="نمونه‌کارهای منتخب">
 Featured Projects
 </h2>
 
 <p class="section-subtitle"
-data-en="Practical projects built to solve real-world problems."
-data-fa="پروژه‌های کاربردی برای حل مسائل واقعی.">
-Practical projects built to solve real-world problems.
+data-en="Practical automation projects for real-world problems."
+data-fa="پروژه‌های اتوماسیون کاربردی برای حل مسائل واقعی.">
+Practical automation projects for real-world problems.
 </p>
 
 <div class="projects">
 
 <div class="project">
 <div class="project-icon">📅</div>
-<h3 data-en="Appointment Booking Automation"
-data-fa="سیستم اتوماسیون رزرو نوبت">
+<h3
+data-en="Appointment Booking Automation"
+data-fa="اتوماسیون رزرو نوبت">
 Appointment Booking Automation
 </h3>
 <p
-data-en="A Telegram-based booking workflow with customer identification, available time slots and appointment tracking."
+data-en="A Telegram booking workflow with customer identification, available time slots and appointment tracking."
 data-fa="سیستم رزرو نوبت تلگرامی با شناسایی مشتری، نمایش زمان‌های آزاد و پیگیری رزروها.">
-A Telegram-based booking workflow with customer identification, available time slots and appointment tracking.
+A Telegram booking workflow with customer identification, available time slots and appointment tracking.
 </p>
 <span class="project-tag">n8n · Telegram · Google Sheets</span>
 </div>
 
 <div class="project">
 <div class="project-icon">📦</div>
-<h3 data-en="Order Management Automation"
+<h3
+data-en="Order Management Automation"
 data-fa="اتوماسیون مدیریت سفارش">
 Order Management Automation
 </h3>
@@ -427,7 +536,8 @@ An automated order workflow with stock checking, inventory updates and order tra
 
 <div class="project">
 <div class="project-icon">🎫</div>
-<h3 data-en="Customer Support Ticket System"
+<h3
+data-en="Customer Support Ticket System"
 data-fa="سیستم مدیریت تیکت پشتیبانی">
 Customer Support Ticket System
 </h3>
@@ -447,12 +557,13 @@ A Telegram support workflow for collecting customer requests, organizing tickets
 <div class="container">
 
 <h2 class="section-title"
-data-en="About Me" data-fa="درباره من">About Me</h2>
+data-en="About Me"
+data-fa="درباره من">About Me</h2>
 
 <p
-data-en="I'm Fereshte, an automation developer interested in building useful digital systems. I focus on connecting tools, simplifying workflows and creating practical solutions for businesses."
-data-fa="من فرشته هستم؛ توسعه‌دهنده اتوماسیون و علاقه‌مند به ساخت سیستم‌های دیجیتال کاربردی. تمرکز من بر اتصال ابزارها، ساده‌سازی فرآیندها و طراحی راهکارهای مفید برای کسب‌وکارهاست.">
-I'm Fereshte, an automation developer interested in building useful digital systems. I focus on connecting tools, simplifying workflows and creating practical solutions for businesses.
+data-en="I'm Fereshte, an automation developer focused on connecting digital tools, simplifying workflows and building practical solutions for businesses."
+data-fa="من فرشته هستم؛ توسعه‌دهنده اتوماسیون با تمرکز بر اتصال ابزارهای دیجیتال، ساده‌سازی فرآیندها و ساخت راهکارهای کاربردی برای کسب‌وکارها.">
+I'm Fereshte, an automation developer focused on connecting digital tools, simplifying workflows and building practical solutions for businesses.
 </p>
 
 </div>
@@ -464,7 +575,7 @@ I'm Fereshte, an automation developer interested in building useful digital syst
 
 <h2 class="section-title"
 data-en="Let's Work Together"
-data-fa="بیایید با هم همکاری کنیم">
+data-fa="بیایید همکاری کنیم">
 Let's Work Together
 </h2>
 
