@@ -352,12 +352,6 @@ section {
   font-size: 12px;
 }
 
-.about {
-  background: #0e162a;
-  border-top: 1px solid #202c44;
-  border-bottom: 1px solid #202c44;
-}
-
 .contact-box {
   background: linear-gradient(120deg, #14254a, #242052);
   border: 1px solid #354c80;
@@ -831,22 +825,41 @@ function toggleLanguage() {
 }
 
 function openProject(projectId) {
+  // Hide homepage sections only.
+  // Keep the detail pages visible inside main.
+  document.querySelectorAll(
+    "#main-content > section:not(.detail-page)"
+  ).forEach(section => {
+    section.style.display = "none";
+  });
+
+  // Hide all project details first.
   document.querySelectorAll(".detail-page").forEach(page => {
     page.classList.remove("active");
   });
 
-  document.getElementById("main-content").style.display = "none";
-  document.getElementById(projectId).classList.add("active");
+  // Show the selected project detail.
+  const selectedProject = document.getElementById(projectId);
+
+  if (selectedProject) {
+    selectedProject.classList.add("active");
+  }
 
   window.scrollTo(0, 0);
 }
 
 function showHome() {
+  // Hide project details.
   document.querySelectorAll(".detail-page").forEach(page => {
     page.classList.remove("active");
   });
 
-  document.getElementById("main-content").style.display = "block";
+  // Restore homepage sections.
+  document.querySelectorAll(
+    "#main-content > section:not(.detail-page)"
+  ).forEach(section => {
+    section.style.display = "";
+  });
 
   window.scrollTo(0, 0);
 }
