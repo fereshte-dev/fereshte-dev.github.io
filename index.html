@@ -1,30 +1,512 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fereshte | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fereshte - Automation Developer Portfolio">
+<title>Fereshte | Automation Developer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080d1c;
+  --surface: #111a30;
+  --text: #f5f7ff;
+  --muted: #a4afc8;
+  --blue: #39aaff;
+  --purple: #9874ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid #26314a;
+  position: sticky;
+  top: 0;
+  background: rgba(8,13,28,.96);
+  z-index: 10;
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.lang {
+  border: 1px solid #45516c;
+  border-radius: 20px;
+  background: transparent;
+  color: white;
+  padding: 7px 16px;
+}
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  background: radial-gradient(
+    ellipse at 85% 40%,
+    #20205b 0%,
+    transparent 35%
+  );
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.tag {
+  color: #77caff;
+  font-size: 14px;
+  border: 1px solid #245b8d;
+  border-radius: 20px;
+  display: inline-block;
+  padding: 5px 15px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #39aaff, #a27bff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.primary, .secondary {
+  padding: 12px 23px;
+  border-radius: 25px;
+  display: inline-block;
+}
+
+.primary {
+  background: linear-gradient(90deg, #168fe8, #8062ed);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid #65718d;
+}
+
+section {
+  padding: 75px 0;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.skills {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.skill {
+  background: var(--surface);
+  border: 1px solid #273652;
+  padding: 12px 22px;
+  border-radius: 12px;
+  color: #dce8ff;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project {
+  background: var(--surface);
+  border: 1px solid #273652;
+  border-radius: 16px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.project-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.project h3 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.project-tag {
+  color: #80caff;
+  font-size: 12px;
+}
+
+.about {
+  background: #0e162a;
+  border-top: 1px solid #202c44;
+  border-bottom: 1px solid #202c44;
+}
+
+.about p {
+  color: var(--muted);
+  max-width: 750px;
+}
+
+.contact-box {
+  background: linear-gradient(120deg, #14254a, #242052);
+  border: 1px solid #354c80;
+  padding: 40px;
+  border-radius: 20px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+  font-size: 13px;
+}
+
+[dir="rtl"] {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+[dir="rtl"] .hero-content,
+[dir="rtl"] .section-title,
+[dir="rtl"] .section-subtitle,
+[dir="rtl"] .about p {
+  text-align: right;
+}
+
+[dir="rtl"] .nav-links {
+  flex-direction: row-reverse;
+}
+
+@media(max-width: 750px) {
+  .nav-links {
+    display: none;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 440px;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .contact-box {
+    padding: 25px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Hello, I'm Fereshte!</h1>
+<header>
+<div class="container">
+<nav>
+  <div class="logo">Fereshte<span>.</span></div>
 
-    <h2>Automation Developer</h2>
+  <div class="nav-links">
+    <a href="#home" data-en="Home" data-fa="خانه">Home</a>
+    <a href="#skills" data-en="Skills" data-fa="مهارت‌ها">Skills</a>
+    <a href="#projects" data-en="Projects" data-fa="نمونه‌کارها">Projects</a>
+    <a href="#about" data-en="About" data-fa="درباره من">About</a>
+    <a href="#contact" data-en="Contact" data-fa="ارتباط">Contact</a>
+  </div>
 
-    <p>
-        I build practical automation systems
-        and connect tools to solve real business problems.
-    </p>
+  <button class="lang" onclick="toggleLanguage()">EN / FA</button>
+</nav>
+</div>
+</header>
 
-    <h2>My Skills</h2>
-    <p>Python | n8n | FastAPI | SQL | API Integration</p>
+<main>
 
-    <h2>My Projects</h2>
-    <p>Coming soon...</p>
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
 
-    <h2>Contact Me</h2>
-    <p>Let's work together!</p>
+<div class="tag"
+data-en="Automation & Technology"
+data-fa="اتوماسیون و فناوری">
+Automation & Technology
+</div>
+
+<h1>
+<span data-en="Hi, I'm Fereshte."
+data-fa="سلام، من فرشته هستم.">Hi, I'm Fereshte.</span>
+<br>
+<span class="gradient"
+data-en="Automation Developer"
+data-fa="توسعه‌دهنده اتوماسیون">Automation Developer</span>
+</h1>
+
+<p
+data-en="I build practical automation systems and connect tools to solve real business problems."
+data-fa="من سیستم‌های اتوماسیون کاربردی می‌سازم و ابزارهای مختلف را برای حل مسائل واقعی کسب‌وکارها به یکدیگر متصل می‌کنم.">
+I build practical automation systems and connect tools to solve real business problems.
+</p>
+
+<div class="actions">
+<a href="#projects" class="primary"
+data-en="Explore My Projects →"
+data-fa="مشاهده نمونه‌کارها ←">Explore My Projects →</a>
+
+<a href="#contact" class="secondary"
+data-en="Contact Me"
+data-fa="ارتباط با من">Contact Me</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+
+<h2 class="section-title"
+data-en="My Skills" data-fa="مهارت‌های من">My Skills</h2>
+
+<p class="section-subtitle"
+data-en="Tools and technologies I work with."
+data-fa="ابزارها و فناوری‌هایی که با آن‌ها کار می‌کنم.">
+Tools and technologies I work with.
+</p>
+
+<div class="skills">
+<div class="skill">Python</div>
+<div class="skill">n8n</div>
+<div class="skill">FastAPI</div>
+<div class="skill">SQL</div>
+<div class="skill">REST API</div>
+<div class="skill">Workflow Automation</div>
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+
+<h2 class="section-title"
+data-en="Featured Projects" data-fa="نمونه‌کارهای من">
+Featured Projects
+</h2>
+
+<p class="section-subtitle"
+data-en="Practical projects built to solve real-world problems."
+data-fa="پروژه‌های کاربردی برای حل مسائل واقعی.">
+Practical projects built to solve real-world problems.
+</p>
+
+<div class="projects">
+
+<div class="project">
+<div class="project-icon">📅</div>
+<h3 data-en="Appointment Booking Automation"
+data-fa="سیستم اتوماسیون رزرو نوبت">
+Appointment Booking Automation
+</h3>
+<p
+data-en="A Telegram-based booking workflow with customer identification, available time slots and appointment tracking."
+data-fa="سیستم رزرو نوبت تلگرامی با شناسایی مشتری، نمایش زمان‌های آزاد و پیگیری رزروها.">
+A Telegram-based booking workflow with customer identification, available time slots and appointment tracking.
+</p>
+<span class="project-tag">n8n · Telegram · Google Sheets</span>
+</div>
+
+<div class="project">
+<div class="project-icon">📦</div>
+<h3 data-en="Order Management Automation"
+data-fa="اتوماسیون مدیریت سفارش">
+Order Management Automation
+</h3>
+<p
+data-en="An automated order workflow with stock checking, inventory updates and order tracking."
+data-fa="فرآیند خودکار ثبت سفارش با بررسی موجودی، به‌روزرسانی انبار و پیگیری سفارش.">
+An automated order workflow with stock checking, inventory updates and order tracking.
+</p>
+<span class="project-tag">n8n · Webhook · HTML</span>
+</div>
+
+<div class="project">
+<div class="project-icon">🎫</div>
+<h3 data-en="Customer Support Ticket System"
+data-fa="سیستم مدیریت تیکت پشتیبانی">
+Customer Support Ticket System
+</h3>
+<p
+data-en="A Telegram support workflow for collecting customer requests, organizing tickets and managing replies."
+data-fa="سیستم پشتیبانی تلگرامی برای دریافت درخواست مشتریان، دسته‌بندی تیکت‌ها و مدیریت پاسخ‌ها.">
+A Telegram support workflow for collecting customer requests, organizing tickets and managing replies.
+</p>
+<span class="project-tag">n8n · Telegram · Automation</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container">
+
+<h2 class="section-title"
+data-en="About Me" data-fa="درباره من">About Me</h2>
+
+<p
+data-en="I'm Fereshte, an automation developer interested in building useful digital systems. I focus on connecting tools, simplifying workflows and creating practical solutions for businesses."
+data-fa="من فرشته هستم؛ توسعه‌دهنده اتوماسیون و علاقه‌مند به ساخت سیستم‌های دیجیتال کاربردی. تمرکز من بر اتصال ابزارها، ساده‌سازی فرآیندها و طراحی راهکارهای مفید برای کسب‌وکارهاست.">
+I'm Fereshte, an automation developer interested in building useful digital systems. I focus on connecting tools, simplifying workflows and creating practical solutions for businesses.
+</p>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="contact-box">
+
+<h2 class="section-title"
+data-en="Let's Work Together"
+data-fa="بیایید با هم همکاری کنیم">
+Let's Work Together
+</h2>
+
+<p class="section-subtitle"
+data-en="Have a project or a business problem to solve? I'd love to hear from you."
+data-fa="پروژه‌ای دارید یا می‌خواهید مسئله‌ای از کسب‌وکارتان را حل کنید؟ خوشحال می‌شوم با شما صحبت کنم.">
+Have a project or a business problem to solve? I'd love to hear from you.
+</p>
+
+<span class="project-tag"
+data-en="Contact details coming soon"
+data-fa="اطلاعات تماس به‌زودی اضافه می‌شود">
+Contact details coming soon
+</span>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 Fereshte. All rights reserved.
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+  currentLanguage =
+    currentLanguage === "en" ? "fa" : "en";
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === "fa" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent =
+      element.getAttribute("data-" + currentLanguage);
+  });
+}
+</script>
 
 </body>
 </html>
