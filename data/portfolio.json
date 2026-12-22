@@ -1,0 +1,160 @@
+{
+  "siteName": "Fereshte",
+  "navigation": {
+    "home": {"en": "Home", "fa": "خانه"},
+    "skills": {"en": "Skills", "fa": "مهارت‌ها"},
+    "projects": {"en": "Projects", "fa": "نمونه‌کارها"},
+    "contact": {"en": "Contact", "fa": "ارتباط"}
+  },
+  "hero": {
+    "greeting": {"en": "Hi, I'm Fereshte.", "fa": "سلام، من فرشته هستم."},
+    "role": {"en": "Automation Developer", "fa": "توسعه‌دهنده اتوماسیون"},
+    "tagline": {"en": "Automation & Technology", "fa": "اتوماسیون و فناوری"},
+    "description": {
+      "en": "I design automation systems and connect digital tools to help businesses simplify their workflows and work more efficiently.",
+      "fa": "من سیستم‌های اتوماسیون طراحی می‌کنم و ابزارهای دیجیتال را به یکدیگر متصل می‌کنم تا به کسب‌وکارها کمک کنم فرآیندهای کاری خود را ساده‌تر و کارآمدتر کنند."
+    },
+    "projectsButton": {"en": "Explore My Projects", "fa": "مشاهده نمونه‌کارها"},
+    "contactButton": {"en": "Contact Me", "fa": "ارتباط با من"}
+  },
+  "skills": [
+    "Python",
+    "n8n",
+    "FastAPI",
+    "SQL",
+    "REST API",
+    "Workflow Automation"
+  ],
+  "projects": [
+    {
+      "id": "appointment",
+      "title": {
+        "en": "Appointment Booking Automation",
+        "fa": "اتوماسیون رزرو نوبت"
+      },
+      "shortDescription": {
+        "en": "A Telegram-based appointment booking workflow.",
+        "fa": "سیستم رزرو نوبت از طریق تلگرام."
+      },
+      "tags": ["n8n", "Telegram", "Google Sheets"],
+      "intro": {
+        "en": "An automated Telegram appointment booking system designed to make scheduling easier and more organized.",
+        "fa": "یک سیستم خودکار رزرو نوبت تلگرامی که برای ساده‌تر و منظم‌تر کردن فرآیند زمان‌بندی طراحی شده است."
+      },
+      "overview": {
+        "en": "Users can interact with a Telegram bot, view available appointment times and submit a booking. Booking information is stored in Google Sheets.",
+        "fa": "کاربران از طریق ربات تلگرام می‌توانند زمان‌های آزاد را مشاهده و درخواست رزرو ثبت کنند. اطلاعات رزرو در Google Sheets ذخیره می‌شود."
+      },
+      "features": {
+        "en": [
+          "Telegram user identification",
+          "Available 15-minute appointment slots",
+          "One booking per user per day",
+          "Appointment information stored in Google Sheets"
+        ],
+        "fa": [
+          "شناسایی کاربران تلگرام",
+          "ارائه زمان‌های آزاد در بازه‌های ۱۵ دقیقه‌ای",
+          "امکان ثبت یک نوبت برای هر کاربر در روز",
+          "ذخیره اطلاعات نوبت در Google Sheets"
+        ]
+      },
+      "tools": ["n8n", "Telegram Bot", "Google Sheets"]
+    },
+    {
+      "id": "order",
+      "title": {
+        "en": "Order Management Automation",
+        "fa": "اتوماسیون مدیریت سفارش"
+      },
+      "shortDescription": {
+        "en": "An automated workflow for order registration and tracking.",
+        "fa": "فرآیند خودکار ثبت و پیگیری سفارش‌ها."
+      },
+      "tags": ["n8n", "Webhook", "HTML"],
+      "intro": {
+        "en": "An order registration workflow connecting a web form to an automated backend process.",
+        "fa": "فرآیند ثبت سفارش که یک فرم وب را به گردش کار خودکار متصل می‌کند."
+      },
+      "overview": {
+        "en": "A customer submits an order through an HTML form. The data is sent to n8n through a webhook, where the workflow checks product stock and updates the order information.",
+        "fa": "مشتری از طریق فرم HTML سفارش ثبت می‌کند. اطلاعات با Webhook به n8n ارسال می‌شود و گردش کار موجودی محصول را بررسی و اطلاعات سفارش را به‌روزرسانی می‌کند."
+      },
+      "features": {
+        "en": [
+          "Order submission through a web form",
+          "Webhook-based data transfer",
+          "Product stock checking",
+          "Inventory update in Google Sheets",
+          "Order tracking code and status"
+        ],
+        "fa": [
+          "ثبت سفارش از طریق فرم وب",
+          "انتقال اطلاعات از طریق Webhook",
+          "بررسی موجودی محصول",
+          "به‌روزرسانی موجودی در Google Sheets",
+          "کد رهگیری و وضعیت سفارش"
+        ]
+      },
+      "tools": ["n8n", "Webhook", "HTML", "JavaScript", "Google Sheets"]
+    },
+    {
+      "id": "support",
+      "title": {
+        "en": "Customer Support Ticket System",
+        "fa": "سیستم مدیریت تیکت پشتیبانی"
+      },
+      "shortDescription": {
+        "en": "A Telegram workflow for collecting and managing support requests.",
+        "fa": "سیستم تلگرامی برای دریافت و مدیریت درخواست‌های پشتیبانی."
+      },
+      "tags": ["n8n", "Telegram", "Automation"],
+      "intro": {
+        "en": "A Telegram-based support workflow for collecting customer requests and organizing support tickets.",
+        "fa": "گردش کار پشتیبانی تلگرامی برای دریافت درخواست مشتریان و سازمان‌دهی تیکت‌های پشتیبانی."
+      },
+      "overview": {
+        "en": "Customers submit their support requests through Telegram. The workflow collects customer and request details, creates a ticket record and supports the response process.",
+        "fa": "مشتریان درخواست‌های پشتیبانی خود را از طریق تلگرام ارسال می‌کنند. گردش کار اطلاعات مشتری و درخواست را دریافت می‌کند، تیکت ثبت می‌کند و فرآیند پاسخ‌گویی را پشتیبانی می‌کند."
+      },
+      "features": {
+        "en": [
+          "Collecting customer information",
+          "Recording support requests",
+          "Ticket ID and customer ID",
+          "Tracking ticket status and replies",
+          "Organized support request records"
+        ],
+        "fa": [
+          "دریافت اطلاعات مشتری",
+          "ثبت درخواست‌های پشتیبانی",
+          "شناسه تیکت و شناسه مشتری",
+          "پیگیری وضعیت تیکت و پاسخ‌ها",
+          "ثبت منظم اطلاعات درخواست‌های پشتیبانی"
+        ]
+      },
+      "tools": ["n8n", "Telegram", "Automation"]
+    }
+  ],
+  "labels": {
+    "overview": {"en": "Project Overview", "fa": "معرفی پروژه"},
+    "features": {"en": "Key Features", "fa": "قابلیت‌های اصلی"},
+    "tools": {"en": "Tools & Technologies", "fa": "ابزارها و فناوری‌ها"},
+    "back": {"en": "Back to Projects", "fa": "بازگشت به نمونه‌کارها"}
+  },
+  "contact": {
+    "title": {"en": "Let's Work Together", "fa": "بیایید همکاری کنیم"},
+    "description": {
+      "en": "Have a project or a business problem to solve? I'd love to hear from you.",
+      "fa": "پروژه‌ای دارید یا می‌خواهید مسئله‌ای از کسب‌وکارتان را حل کنید؟ خوشحال می‌شوم با شما صحبت کنم."
+    },
+    "placeholder": {
+      "en": "Contact details coming soon",
+      "fa": "اطلاعات تماس به‌زودی اضافه می‌شود"
+    }
+  },
+  "footer": {
+    "en": "© 2026 Fereshte. All rights reserved.",
+    "fa": "© 2026 Fereshte. All rights reserved."
+  }
+}
