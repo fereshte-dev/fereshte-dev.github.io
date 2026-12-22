@@ -8,862 +8,477 @@
 <title>Fereshte | Automation Developer</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#080d1c;
+--surface:#111a30;
+--surface-light:#17233e;
+--text:#f5f7ff;
+--muted:#a4afc8;
+--blue:#39aaff;
+--purple:#9874ff;
+--border:#273652;
 }
-
-:root {
-  --bg: #080d1c;
-  --surface: #111a30;
-  --surface-light: #17233e;
-  --text: #f5f7ff;
-  --muted: #a4afc8;
-  --blue: #39aaff;
-  --purple: #9874ff;
-  --border: #273652;
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+font-size:15px;
 }
-
-html {
-  scroll-behavior: smooth;
+.container{width:min(1080px,90%);margin:auto}
+header{
+border-bottom:1px solid #26314a;
+position:sticky;top:0;
+background:rgba(8,13,28,.97);
+z-index:10;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
-  font-size: 15px;
+nav{
+min-height:70px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
 }
-
-.container {
-  width: min(1080px, 90%);
-  margin: auto;
+.logo{font-size:23px;font-weight:bold;white-space:nowrap}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:23px;align-items:center}
+a{color:inherit;text-decoration:none}
+.nav-links a{color:var(--muted);font-size:13px}
+.nav-links a:hover{color:var(--blue)}
+button{cursor:pointer;font:inherit}
+.lang{
+border:1px solid #45516c;
+border-radius:20px;
+background:transparent;
+color:white;
+padding:6px 14px;
+font-size:12px;
+white-space:nowrap;
 }
-
-header {
-  border-bottom: 1px solid #26314a;
-  position: sticky;
-  top: 0;
-  background: rgba(8,13,28,.97);
-  z-index: 10;
+.hero{
+min-height:430px;
+display:flex;
+align-items:center;
+padding:70px 0;
+background:radial-gradient(ellipse at 85% 40%,#20205b 0%,transparent 38%);
 }
-
-nav {
-  min-height: 70px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
+.hero-content{max-width:720px}
+.tag{
+color:#77caff;
+font-size:12px;
+border:1px solid #245b8d;
+border-radius:20px;
+display:inline-block;
+padding:5px 13px;
+margin-bottom:22px;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  white-space: nowrap;
+h1{font-size:clamp(30px,4.5vw,48px);line-height:1.25;margin-bottom:16px}
+.gradient{
+background:linear-gradient(90deg,#39aaff,#a27bff);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
 }
-
-.logo span {
-  color: var(--blue);
+.hero p{
+color:var(--muted);
+font-size:16px;
+line-height:1.9;
+max-width:650px;
+margin-bottom:27px;
 }
-
-.nav-links {
-  display: flex;
-  gap: 23px;
-  align-items: center;
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.primary,.secondary{
+padding:10px 21px;
+border-radius:25px;
+display:inline-block;
+font-size:13px;
+transition:.2s;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+.primary{
+background:linear-gradient(90deg,#168fe8,#8062ed);
+color:white;border:0;
 }
-
-.nav-links a {
-  color: var(--muted);
-  font-size: 13px;
+.primary:hover{opacity:.85;transform:translateY(-2px)}
+.secondary{border:1px solid #65718d;color:white;background:transparent}
+.secondary:hover{border-color:var(--blue)}
+section{padding:65px 0}
+.section-title{font-size:27px;margin-bottom:8px}
+.section-subtitle{color:var(--muted);font-size:14px;margin-bottom:30px}
+.skills{display:flex;gap:12px;flex-wrap:wrap}
+.skill{
+background:var(--surface);
+border:1px solid var(--border);
+padding:9px 18px;
+border-radius:10px;
+color:#dce8ff;
+font-size:13px;
 }
-
-.nav-links a:hover {
-  color: var(--blue);
+.projects{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
 }
-
-button {
-  cursor: pointer;
-  font: inherit;
+.project{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:14px;
+padding:23px;
+transition:.25s;
+display:flex;
+flex-direction:column;
+align-items:flex-start;
 }
-
-.lang {
-  border: 1px solid #45516c;
-  border-radius: 20px;
-  background: transparent;
-  color: white;
-  padding: 6px 14px;
-  font-size: 12px;
-  white-space: nowrap;
+.project:hover{transform:translateY(-4px);border-color:var(--blue)}
+.project-icon{font-size:27px;margin-bottom:13px}
+.project h3{margin-bottom:10px;font-size:17px;line-height:1.5}
+.project p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:16px}
+.project-tag{color:#80caff;font-size:11px;line-height:1.8;margin-top:auto}
+.view-btn{
+margin-top:20px;
+color:var(--blue);
+background:transparent;
+border:0;
+font-size:13px;
+font-weight:bold;
 }
-
-.hero {
-  min-height: 430px;
-  display: flex;
-  align-items: center;
-  padding: 70px 0;
-  background:
-    radial-gradient(ellipse at 85% 40%, #20205b 0%, transparent 38%);
+.view-btn:hover{color:#b49cff}
+.detail-page{display:none;min-height:65vh;padding:55px 0 75px}
+.detail-page.active{display:block}
+.back-btn{
+background:transparent;
+border:1px solid #45516c;
+color:var(--text);
+border-radius:20px;
+padding:8px 17px;
+margin-bottom:35px;
+font-size:13px;
 }
-
-.hero-content {
-  max-width: 720px;
+.back-btn:hover{border-color:var(--blue)}
+.detail-heading{font-size:clamp(25px,4vw,38px);margin-bottom:12px}
+.detail-intro{color:var(--muted);max-width:760px;line-height:1.9;margin-bottom:28px}
+.detail-panel{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:15px;
+padding:25px;
+margin:20px 0;
 }
-
-.tag {
-  color: #77caff;
-  font-size: 12px;
-  border: 1px solid #245b8d;
-  border-radius: 20px;
-  display: inline-block;
-  padding: 5px 13px;
-  margin-bottom: 22px;
+.detail-panel h3{color:#8ccfff;font-size:17px;margin-bottom:12px}
+.detail-panel p,.detail-panel li{color:var(--muted);font-size:14px;line-height:1.9}
+.detail-panel ul{padding-inline-start:22px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.tools span{
+background:#1a2b4a;
+border:1px solid #30476b;
+color:#b9dfff;
+border-radius:8px;
+padding:6px 12px;
+font-size:12px;
 }
-
-h1 {
-  font-size: clamp(30px, 4.5vw, 48px);
-  line-height: 1.25;
-  margin-bottom: 16px;
+.contact-box{
+background:linear-gradient(120deg,#14254a,#242052);
+border:1px solid #354c80;
+padding:35px;
+border-radius:18px;
 }
-
-.gradient {
-  background: linear-gradient(90deg, #39aaff, #a27bff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+footer{
+text-align:center;
+color:var(--muted);
+padding:25px;
+font-size:12px;
+border-top:1px solid #202c44;
 }
-
-.hero p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.9;
-  max-width: 650px;
-  margin-bottom: 27px;
-}
-
-.actions {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-}
-
-.primary,
-.secondary {
-  padding: 10px 21px;
-  border-radius: 25px;
-  display: inline-block;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.primary {
-  background: linear-gradient(90deg, #168fe8, #8062ed);
-  color: white;
-  border: 0;
-}
-
-.primary:hover {
-  opacity: .85;
-  transform: translateY(-2px);
-}
-
-.secondary {
-  border: 1px solid #65718d;
-  color: white;
-  background: transparent;
-}
-
-.secondary:hover {
-  border-color: var(--blue);
-}
-
-section {
-  padding: 65px 0;
-}
-
-.section-title {
-  font-size: 27px;
-  margin-bottom: 8px;
-}
-
-.section-subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 30px;
-}
-
-.skills {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.skill {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 9px 18px;
-  border-radius: 10px;
-  color: #dce8ff;
-  font-size: 13px;
-}
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.project {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 23px;
-  transition: .25s;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.project:hover {
-  transform: translateY(-4px);
-  border-color: var(--blue);
-}
-
-.project-icon {
-  font-size: 27px;
-  margin-bottom: 13px;
-}
-
-.project h3 {
-  margin-bottom: 10px;
-  font-size: 17px;
-  line-height: 1.5;
-}
-
-.project p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin-bottom: 16px;
-}
-
-.project-tag {
-  color: #80caff;
-  font-size: 11px;
-  line-height: 1.8;
-  margin-top: auto;
-}
-
-.view-btn {
-  margin-top: 20px;
-  color: var(--blue);
-  background: transparent;
-  border: 0;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.view-btn:hover {
-  color: #b49cff;
-}
-
-/* Project detail pages */
-
-.detail-page {
-  display: none;
-  min-height: 65vh;
-  padding: 55px 0 75px;
-}
-
-.detail-page.active {
-  display: block;
-}
-
-.back-btn {
-  background: transparent;
-  border: 1px solid #45516c;
-  color: var(--text);
-  border-radius: 20px;
-  padding: 8px 17px;
-  margin-bottom: 35px;
-  font-size: 13px;
-}
-
-.back-btn:hover {
-  border-color: var(--blue);
-}
-
-.detail-heading {
-  font-size: clamp(25px, 4vw, 38px);
-  margin-bottom: 12px;
-}
-
-.detail-intro {
-  color: var(--muted);
-  max-width: 760px;
-  line-height: 1.9;
-  margin-bottom: 28px;
-}
-
-.detail-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 25px;
-  margin: 20px 0;
-}
-
-.detail-panel h3 {
-  color: #8ccfff;
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.detail-panel p,
-.detail-panel li {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.detail-panel ul {
-  padding-inline-start: 22px;
-}
-
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.tools span {
-  background: #1a2b4a;
-  border: 1px solid #30476b;
-  color: #b9dfff;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-}
-
-.contact-box {
-  background: linear-gradient(120deg, #14254a, #242052);
-  border: 1px solid #354c80;
-  padding: 35px;
-  border-radius: 18px;
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 25px;
-  font-size: 12px;
-  border-top: 1px solid #202c44;
-}
-
-[dir="rtl"] body {
-  font-family: Tahoma, Arial, sans-serif;
-}
-
+[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
 [dir="rtl"] .hero-content,
 [dir="rtl"] .section-title,
 [dir="rtl"] .section-subtitle,
 [dir="rtl"] .detail-page,
-[dir="rtl"] .contact-box {
-  text-align: right;
+[dir="rtl"] .contact-box{text-align:right}
+[dir="rtl"] .nav-links{flex-direction:row-reverse}
+[dir="rtl"] .project{align-items:flex-start}
+@media(max-width:750px){
+nav{min-height:65px;flex-wrap:wrap;padding:12px 0;gap:12px}
+.nav-links{
+order:3;width:100%;
+justify-content:center;
+gap:12px 20px;
+padding-bottom:5px;
 }
-
-[dir="rtl"] .nav-links {
-  flex-direction: row-reverse;
-}
-
-[dir="rtl"] .project {
-  align-items: flex-start;
-}
-
-@media(max-width: 750px) {
-  nav {
-    min-height: 65px;
-    flex-wrap: wrap;
-    padding: 12px 0;
-    gap: 12px;
-  }
-
-  .nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 12px 20px;
-    padding-bottom: 5px;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-  }
-
-  .hero {
-    min-height: 370px;
-    padding: 55px 0;
-  }
-
-  h1 {
-    font-size: clamp(28px, 7vw, 38px);
-  }
-
-  .hero p {
-    font-size: 14px;
-  }
-
-  .projects {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  section {
-    padding: 48px 0;
-  }
-
-  .section-title {
-    font-size: 24px;
-  }
-
-  .contact-box {
-    padding: 25px;
-  }
-
-  .detail-panel {
-    padding: 20px;
-  }
+.nav-links a{font-size:12px}
+.hero{min-height:370px;padding:55px 0}
+h1{font-size:clamp(28px,7vw,38px)}
+.hero p{font-size:14px}
+.projects{grid-template-columns:1fr;gap:15px}
+section{padding:48px 0}
+.section-title{font-size:24px}
+.contact-box{padding:25px}
+.detail-panel{padding:20px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="container">
 <nav>
-  <div class="logo">Fereshte<span>.</span></div>
-
-  <div class="nav-links">
-    <a href="#home" data-en="Home" data-fa="خانه">Home</a>
-    <a href="#skills" data-en="Skills" data-fa="مهارت‌ها">Skills</a>
-    <a href="#projects" data-en="Projects" data-fa="نمونه‌کارها">Projects</a>
-    <a href="#contact" data-en="Contact" data-fa="ارتباط">Contact</a>
-  </div>
-
-  <button class="lang" onclick="toggleLanguage()">EN / FA</button>
+<div class="logo">Fereshte<span>.</span></div>
+<div class="nav-links" id="navigation"></div>
+<button class="lang" onclick="toggleLanguage()">EN / FA</button>
 </nav>
 </div>
 </header>
 
 <main id="main-content">
-
 <section class="hero" id="home">
 <div class="container">
 <div class="hero-content">
-
-<div class="tag"
-data-en="Automation & Technology"
-data-fa="اتوماسیون و فناوری">
-Automation & Technology
-</div>
-
+<div class="tag" id="hero-tag"></div>
 <h1>
-<span data-en="Hi, I'm Fereshte."
-data-fa="سلام، من فرشته هستم.">
-Hi, I'm Fereshte.
-</span>
-<br>
-<span class="gradient"
-data-en="Automation Developer"
-data-fa="توسعه‌دهنده اتوماسیون">
-Automation Developer
-</span>
+<span id="hero-greeting"></span><br>
+<span class="gradient" id="hero-role"></span>
 </h1>
-
-<p
-data-en="I design automation systems and connect digital tools to help businesses simplify their workflows and work more efficiently."
-data-fa="من سیستم‌های اتوماسیون طراحی می‌کنم و ابزارهای دیجیتال را به یکدیگر متصل می‌کنم تا به کسب‌وکارها کمک کنم فرآیندهای کاری خود را ساده‌تر و کارآمدتر کنند.">
-I design automation systems and connect digital tools to help businesses simplify their workflows and work more efficiently.
-</p>
-
+<p id="hero-description"></p>
 <div class="actions">
-<a href="#projects" class="primary"
-data-en="Explore My Projects →"
-data-fa="مشاهده نمونه‌کارها ←">
-Explore My Projects →
-</a>
-
-<a href="#contact" class="secondary"
-data-en="Contact Me"
-data-fa="ارتباط با من">
-Contact Me
-</a>
+<a href="#projects" class="primary" id="projects-button"></a>
+<a href="#contact" class="secondary" id="contact-button"></a>
 </div>
-
 </div>
 </div>
 </section>
 
 <section id="skills">
 <div class="container">
-
-<h2 class="section-title"
-data-en="My Skills"
-data-fa="مهارت‌های من">My Skills</h2>
-
-<p class="section-subtitle"
-data-en="Tools and technologies I work with."
-data-fa="ابزارها و فناوری‌هایی که با آن‌ها کار می‌کنم.">
-Tools and technologies I work with.
-</p>
-
-<div class="skills">
-<div class="skill">Python</div>
-<div class="skill">n8n</div>
-<div class="skill">FastAPI</div>
-<div class="skill">SQL</div>
-<div class="skill">REST API</div>
-<div class="skill">Workflow Automation</div>
-</div>
-
+<h2 class="section-title" id="skills-title"></h2>
+<p class="section-subtitle" id="skills-subtitle"></p>
+<div class="skills" id="skills-list"></div>
 </div>
 </section>
 
 <section id="projects">
 <div class="container">
-
-<h2 class="section-title"
-data-en="Featured Projects"
-data-fa="نمونه‌کارهای منتخب">
-Featured Projects
-</h2>
-
-<p class="section-subtitle"
-data-en="A selection of practical automation projects."
-data-fa="منتخبی از پروژه‌های کاربردی اتوماسیون.">
-A selection of practical automation projects.
-</p>
-
-<div class="projects">
-
-<div class="project">
-<div class="project-icon">📅</div>
-<h3 data-en="Appointment Booking Automation"
-data-fa="اتوماسیون رزرو نوبت">
-Appointment Booking Automation
-</h3>
-<p
-data-en="A Telegram-based appointment booking workflow."
-data-fa="سیستم رزرو نوبت از طریق تلگرام.">
-A Telegram-based appointment booking workflow.
-</p>
-<span class="project-tag">n8n · Telegram · Google Sheets</span>
-<button class="view-btn" onclick="openProject('appointment')"
-data-en="View Project →" data-fa="مشاهده جزئیات ←">
-View Project →
-</button>
-</div>
-
-<div class="project">
-<div class="project-icon">📦</div>
-<h3 data-en="Order Management Automation"
-data-fa="اتوماسیون مدیریت سفارش">
-Order Management Automation
-</h3>
-<p
-data-en="An automated workflow for order registration and tracking."
-data-fa="فرآیند خودکار ثبت و پیگیری سفارش‌ها.">
-An automated workflow for order registration and tracking.
-</p>
-<span class="project-tag">n8n · Webhook · HTML</span>
-<button class="view-btn" onclick="openProject('orders')"
-data-en="View Project →" data-fa="مشاهده جزئیات ←">
-View Project →
-</button>
-</div>
-
-<div class="project">
-<div class="project-icon">🎫</div>
-<h3 data-en="Customer Support Ticket System"
-data-fa="سیستم مدیریت تیکت پشتیبانی">
-Customer Support Ticket System
-</h3>
-<p
-data-en="A Telegram workflow for collecting and managing support requests."
-data-fa="سیستم تلگرامی برای دریافت و مدیریت درخواست‌های پشتیبانی.">
-A Telegram workflow for collecting and managing support requests.
-</p>
-<span class="project-tag">n8n · Telegram · Automation</span>
-<button class="view-btn" onclick="openProject('support')"
-data-en="View Project →" data-fa="مشاهده جزئیات ←">
-View Project →
-</button>
-</div>
-
-</div>
+<h2 class="section-title" id="projects-title"></h2>
+<p class="section-subtitle" id="projects-subtitle"></p>
+<div class="projects" id="projects-list"></div>
 </div>
 </section>
 
 <section id="contact">
 <div class="container">
 <div class="contact-box">
-
-<h2 class="section-title"
-data-en="Let's Work Together"
-data-fa="بیایید همکاری کنیم">
-Let's Work Together
-</h2>
-
-<p class="section-subtitle"
-data-en="Have a project or a business problem to solve? I'd love to hear from you."
-data-fa="پروژه‌ای دارید یا می‌خواهید مسئله‌ای از کسب‌وکارتان را حل کنید؟ خوشحال می‌شوم با شما صحبت کنم.">
-Have a project or a business problem to solve? I'd love to hear from you.
-</p>
-
-<span class="project-tag"
-data-en="Contact details coming soon"
-data-fa="اطلاعات تماس به‌زودی اضافه می‌شود">
-Contact details coming soon
-</span>
-
+<h2 class="section-title" id="contact-title"></h2>
+<p class="section-subtitle" id="contact-description"></p>
+<span class="project-tag" id="contact-placeholder"></span>
 </div>
 </div>
 </section>
 
-<!-- Appointment project detail -->
-
-<section class="detail-page" id="appointment">
-<div class="container">
-
-<button class="back-btn" onclick="showHome()"
-data-en="← Back to Projects" data-fa="→ بازگشت به نمونه‌کارها">
-← Back to Projects
-</button>
-
-<h2 class="detail-heading"
-data-en="Appointment Booking Automation"
-data-fa="اتوماسیون رزرو نوبت">
-Appointment Booking Automation
-</h2>
-
-<p class="detail-intro"
-data-en="An automated Telegram appointment booking system designed to make scheduling easier and more organized."
-data-fa="یک سیستم خودکار رزرو نوبت تلگرامی که برای ساده‌تر و منظم‌تر کردن فرآیند زمان‌بندی طراحی شده است.">
-An automated Telegram appointment booking system designed to make scheduling easier and more organized.
-</p>
-
-<div class="detail-panel">
-<h3 data-en="Project Overview" data-fa="معرفی پروژه">Project Overview</h3>
-<p
-data-en="Users can interact with a Telegram bot, view available appointment times and submit a booking. Booking information is stored in Google Sheets."
-data-fa="کاربران از طریق ربات تلگرام می‌توانند زمان‌های آزاد را مشاهده و درخواست رزرو ثبت کنند. اطلاعات رزرو در Google Sheets ذخیره می‌شود.">
-Users can interact with a Telegram bot, view available appointment times and submit a booking. Booking information is stored in Google Sheets.
-</p>
-</div>
-
-<div class="detail-panel">
-<h3 data-en="Key Features" data-fa="قابلیت‌های اصلی">Key Features</h3>
-<ul>
-<li data-en="Telegram user identification" data-fa="شناسایی کاربران تلگرام">Telegram user identification</li>
-<li data-en="Available 15-minute appointment slots" data-fa="ارائه زمان‌های آزاد در بازه‌های ۱۵ دقیقه‌ای">Available 15-minute appointment slots</li>
-<li data-en="One booking per user per day" data-fa="امکان ثبت یک نوبت برای هر کاربر در روز">One booking per user per day</li>
-<li data-en="Appointment information stored in Google Sheets" data-fa="ذخیره اطلاعات نوبت در Google Sheets">Appointment information stored in Google Sheets</li>
-</ul>
-</div>
-
-<div class="detail-panel">
-<h3 data-en="Tools & Technologies" data-fa="ابزارها و فناوری‌ها">Tools & Technologies</h3>
-<div class="tools">
-<span>n8n</span>
-<span>Telegram Bot</span>
-<span>Google Sheets</span>
-</div>
-</div>
-
-</div>
-</section>
-
-<!-- Order project detail -->
-
-<section class="detail-page" id="orders">
-<div class="container">
-
-<button class="back-btn" onclick="showHome()"
-data-en="← Back to Projects" data-fa="→ بازگشت به نمونه‌کارها">
-← Back to Projects
-</button>
-
-<h2 class="detail-heading"
-data-en="Order Management Automation"
-data-fa="اتوماسیون مدیریت سفارش">
-Order Management Automation
-</h2>
-
-<p class="detail-intro"
-data-en="An order registration workflow connecting a web form to an automated backend process."
-data-fa="فرآیند ثبت سفارش که یک فرم وب را به گردش کار خودکار متصل می‌کند.">
-An order registration workflow connecting a web form to an automated backend process.
-</p>
-
-<div class="detail-panel">
-<h3 data-en="Project Overview" data-fa="معرفی پروژه">Project Overview</h3>
-<p
-data-en="A customer submits an order through an HTML form. The data is sent to n8n through a webhook, where the workflow checks product stock and updates the order information."
-data-fa="مشتری از طریق فرم HTML سفارش ثبت می‌کند. اطلاعات با Webhook به n8n ارسال می‌شود و گردش کار موجودی محصول را بررسی و اطلاعات سفارش را به‌روزرسانی می‌کند.">
-A customer submits an order through an HTML form. The data is sent to n8n through a webhook, where the workflow checks product stock and updates the order information.
-</p>
-</div>
-
-<div class="detail-panel">
-<h3 data-en="Key Features" data-fa="قابلیت‌های اصلی">Key Features</h3>
-<ul>
-<li data-en="Order submission through a web form" data-fa="ثبت سفارش از طریق فرم وب">Order submission through a web form</li>
-<li data-en="Webhook-based data transfer" data-fa="انتقال اطلاعات از طریق Webhook">Webhook-based data transfer</li>
-<li data-en="Product stock checking" data-fa="بررسی موجودی محصول">Product stock checking</li>
-<li data-en="Inventory update in Google Sheets" data-fa="به‌روزرسانی موجودی در Google Sheets">Inventory update in Google Sheets</li>
-<li data-en="Order tracking code and status" data-fa="کد رهگیری و وضعیت سفارش">Order tracking code and status</li>
-</ul>
-</div>
-
-<div class="detail-panel">
-<h3 data-en="Tools & Technologies" data-fa="ابزارها و فناوری‌ها">Tools & Technologies</h3>
-<div class="tools">
-<span>n8n</span>
-<span>Webhook</span>
-<span>HTML</span>
-<span>JavaScript</span>
-<span>Google Sheets</span>
-</div>
-</div>
-
-</div>
-</section>
-
-<!-- Support project detail -->
-
-<section class="detail-page" id="support">
-<div class="container">
-
-<button class="back-btn" onclick="showHome()"
-data-en="← Back to Projects" data-fa="→ بازگشت به نمونه‌کارها">
-← Back to Projects
-</button>
-
-<h2 class="detail-heading"
-data-en="Customer Support Ticket System"
-data-fa="سیستم مدیریت تیکت پشتیبانی">
-Customer Support Ticket System
-</h2>
-
-<p class="detail-intro"
-data-en="A Telegram-based support workflow for collecting customer requests and organizing support tickets."
-data-fa="گردش کار پشتیبانی تلگرامی برای دریافت درخواست مشتریان و سازمان‌دهی تیکت‌های پشتیبانی.">
-A Telegram-based support workflow for collecting customer requests and organizing support tickets.
-</p>
-
-<div class="detail-panel">
-<h3 data-en="Project Overview" data-fa="معرفی پروژه">Project Overview</h3>
-<p
-data-en="Customers submit their support requests through Telegram. The workflow collects customer and request details, creates a ticket record and supports the response process."
-data-fa="مشتریان درخواست‌های پشتیبانی خود را از طریق تلگرام ارسال می‌کنند. گردش کار اطلاعات مشتری و درخواست را دریافت می‌کند، تیکت ثبت می‌کند و فرآیند پاسخ‌گویی را پشتیبانی می‌کند.">
-Customers submit their support requests through Telegram. The workflow collects customer and request details, creates a ticket record and supports the response process.
-</p>
-</div>
-
-<div class="detail-panel">
-<h3 data-en="Key Features" data-fa="قابلیت‌های اصلی">Key Features</h3>
-<ul>
-<li data-en="Collecting customer information" data-fa="دریافت اطلاعات مشتری">Collecting customer information</li>
-<li data-en="Recording support requests" data-fa="ثبت درخواست‌های پشتیبانی">Recording support requests</li>
-<li data-en="Ticket ID and customer ID" data-fa="شناسه تیکت و شناسه مشتری">Ticket ID and customer ID</li>
-<li data-en="Tracking ticket status and replies" data-fa="پیگیری وضعیت تیکت و پاسخ‌ها">Tracking ticket status and replies</li>
-<li data-en="Organized support request records" data-fa="ثبت منظم اطلاعات درخواست‌های پشتیبانی">Organized support request records</li>
-</ul>
-</div>
-
-<div class="detail-panel">
-<h3 data-en="Tools & Technologies" data-fa="ابزارها و فناوری‌ها">Tools & Technologies</h3>
-<div class="tools">
-<span>n8n</span>
-<span>Telegram</span>
-<span>Automation</span>
-</div>
-</div>
-
-</div>
-</section>
-
+<div id="project-details"></div>
 </main>
 
-<footer>
-© 2026 Fereshte. All rights reserved.
-</footer>
+<footer id="footer"></footer>
 
 <script>
 let currentLanguage = "en";
+let portfolio = null;
+
+const icons = {
+appointment: "📅",
+order: "📦",
+support: "🎫"
+};
+
+function escapeHTML(value) {
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+
+function text(value) {
+return value?.[currentLanguage] ?? "";
+}
+
+function renderSite() {
+if (!portfolio) return;
+
+const lang = currentLanguage;
+
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+
+document.title = portfolio.siteName + " | Automation Developer";
+
+const nav = portfolio.navigation;
+
+document.getElementById("navigation").innerHTML = `
+<a href="#home">${escapeHTML(text(nav.home))}</a>
+<a href="#skills">${escapeHTML(text(nav.skills))}</a>
+<a href="#projects">${escapeHTML(text(nav.projects))}</a>
+<a href="#contact">${escapeHTML(text(nav.contact))}</a>
+`;
+
+const hero = portfolio.hero;
+
+document.getElementById("hero-tag").textContent = text(hero.tagline);
+document.getElementById("hero-greeting").textContent = text(hero.greeting);
+document.getElementById("hero-role").textContent = text(hero.role);
+document.getElementById("hero-description").textContent = text(hero.description);
+
+document.getElementById("projects-button").textContent =
+text(hero.projectsButton) + (lang === "en" ? " →" : " ←");
+
+document.getElementById("contact-button").textContent = text(hero.contactButton);
+
+document.getElementById("skills-title").textContent =
+lang === "en" ? "My Skills" : "مهارت‌های من";
+
+document.getElementById("skills-subtitle").textContent =
+lang === "en"
+? "Tools and technologies I work with."
+: "ابزارها و فناوری‌هایی که با آن‌ها کار می‌کنم.";
+
+document.getElementById("skills-list").innerHTML =
+portfolio.skills.map(skill =>
+`<div class="skill">${escapeHTML(skill)}</div>`
+).join("");
+
+document.getElementById("projects-title").textContent =
+lang === "en" ? "Featured Projects" : "نمونه‌کارهای منتخب";
+
+document.getElementById("projects-subtitle").textContent =
+lang === "en"
+? "A selection of practical automation projects."
+: "منتخبی از پروژه‌های کاربردی اتوماسیون.";
+
+document.getElementById("projects-list").innerHTML =
+portfolio.projects.map(project => `
+<div class="project">
+<div class="project-icon">${icons[project.id] || "⚙️"}</div>
+<h3>${escapeHTML(text(project.title))}</h3>
+<p>${escapeHTML(text(project.shortDescription))}</p>
+<span class="project-tag">${escapeHTML(project.tags.join(" · "))}</span>
+<button class="view-btn" onclick="openProject('${escapeHTML(project.id)}')">
+${lang === "en" ? "View Project →" : "مشاهده جزئیات ←"}
+</button>
+</div>
+`).join("");
+
+renderProjectDetails();
+
+document.getElementById("contact-title").textContent =
+text(portfolio.contact.title);
+document.getElementById("contact-description").textContent =
+text(portfolio.contact.description);
+document.getElementById("contact-placeholder").textContent =
+text(portfolio.contact.placeholder);
+document.getElementById("footer").textContent = text(portfolio.footer);
+}
+
+function renderProjectDetails() {
+const labels = portfolio.labels;
+
+document.getElementById("project-details").innerHTML =
+portfolio.projects.map(project => `
+<section class="detail-page" id="detail-${escapeHTML(project.id)}">
+<div class="container">
+
+<button class="back-btn" onclick="showHome()">
+${currentLanguage === "en" ? "← Back to Projects" : "→ بازگشت به نمونه‌کارها"}
+</button>
+
+<h2 class="detail-heading">${escapeHTML(text(project.title))}</h2>
+
+<p class="detail-intro">${escapeHTML(text(project.intro))}</p>
+
+<div class="detail-panel">
+<h3>${escapeHTML(text(labels.overview))}</h3>
+<p>${escapeHTML(text(project.overview))}</p>
+</div>
+
+<div class="detail-panel">
+<h3>${escapeHTML(text(labels.features))}</h3>
+<ul>
+${project.features[currentLanguage].map(feature =>
+`<li>${escapeHTML(feature)}</li>`
+).join("")}
+</ul>
+</div>
+
+<div class="detail-panel">
+<h3>${escapeHTML(text(labels.tools))}</h3>
+<div class="tools">
+${project.tools.map(tool =>
+`<span>${escapeHTML(tool)}</span>`
+).join("")}
+</div>
+</div>
+
+</div>
+</section>
+`).join("");
+}
 
 function toggleLanguage() {
-  currentLanguage =
-    currentLanguage === "en" ? "fa" : "en";
-
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir =
-    currentLanguage === "fa" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-en]").forEach(element => {
-    element.textContent =
-      element.getAttribute("data-" + currentLanguage);
-  });
+currentLanguage = currentLanguage === "en" ? "fa" : "en";
+const activeDetail = document.querySelector(".detail-page.active");
+const activeId = activeDetail ? activeDetail.id.replace("detail-", "") : null;
+renderSite();
+if (activeId) openProject(activeId);
 }
 
 function openProject(projectId) {
-  // Hide homepage sections only.
-  // Keep the detail pages visible inside main.
-  document.querySelectorAll(
-    "#main-content > section:not(.detail-page)"
-  ).forEach(section => {
-    section.style.display = "none";
-  });
+document.querySelectorAll("#main-content > section:not(.detail-page)")
+.forEach(section => {
+section.style.display = "none";
+});
 
-  // Hide all project details first.
-  document.querySelectorAll(".detail-page").forEach(page => {
-    page.classList.remove("active");
-  });
+document.querySelectorAll(".detail-page").forEach(page => {
+page.classList.remove("active");
+});
 
-  // Show the selected project detail.
-  const selectedProject = document.getElementById(projectId);
+const selected = document.getElementById("detail-" + projectId);
+if (selected) selected.classList.add("active");
 
-  if (selectedProject) {
-    selectedProject.classList.add("active");
-  }
-
-  window.scrollTo(0, 0);
+window.scrollTo(0, 0);
 }
 
 function showHome() {
-  // Hide project details.
-  document.querySelectorAll(".detail-page").forEach(page => {
-    page.classList.remove("active");
-  });
+document.querySelectorAll(".detail-page").forEach(page => {
+page.classList.remove("active");
+});
 
-  // Restore homepage sections.
-  document.querySelectorAll(
-    "#main-content > section:not(.detail-page)"
-  ).forEach(section => {
-    section.style.display = "";
-  });
+document.querySelectorAll("#main-content > section:not(.detail-page)")
+.forEach(section => {
+section.style.display = "";
+});
 
-  window.scrollTo(0, 0);
+window.scrollTo(0, 0);
 }
-</script>
 
+async function loadPortfolio() {
+try {
+const response = await fetch("./data/portfolio.json");
+if (!response.ok) throw new Error("Could not load portfolio data.");
+
+portfolio = await response.json();
+renderSite();
+
+} catch (error) {
+document.getElementById("main-content").innerHTML = `
+<div class="container" style="padding:80px 0;text-align:center">
+<h2>Portfolio could not be loaded.</h2>
+<p style="color:#a4afc8">Please check the portfolio data file.</p>
+</div>`;
+console.error(error);
+}
+}
+
+loadPortfolio();
+</script>
 </body>
 </html>
