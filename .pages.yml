@@ -1,0 +1,171 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: portfolio
+    label: Portfolio
+    type: file
+    path: data/portfolio.json
+    format: json
+    fields:
+      - name: siteName
+        label: Site Name
+        type: string
+
+      - name: hero
+        label: Hero Section
+        type: object
+        fields:
+          - name: greeting
+            label: Greeting
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+
+          - name: role
+            label: Role
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+
+          - name: tagline
+            label: Tagline
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+
+          - name: description
+            label: Description
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: fa
+                label: Persian
+                type: text
+
+      - name: skills
+        label: Skills
+        type: string
+        list: true
+
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Project ID
+            type: string
+          - name: title
+            label: Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: shortDescription
+            label: Short Description
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: fa
+                label: Persian
+                type: text
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: fa
+                label: Persian
+                type: text
+          - name: overview
+            label: Overview
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: fa
+                label: Persian
+                type: text
+          - name: features
+            label: Features
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+                list: true
+              - name: fa
+                label: Persian
+                type: text
+                list: true
+          - name: tools
+            label: Tools
+            type: string
+            list: true
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: description
+            label: Description
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: fa
+                label: Persian
+                type: text
+          - name: placeholder
+            label: Contact Details
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
