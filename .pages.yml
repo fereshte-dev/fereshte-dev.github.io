@@ -1,6 +1,11 @@
+
 media:
   input: uploads
   output: /uploads
+
+settings:
+  content:
+    merge: true
 
 content:
   - name: portfolio
@@ -12,6 +17,51 @@ content:
       - name: siteName
         label: Site Name
         type: string
+
+      - name: navigation
+        label: Navigation
+        type: object
+        fields:
+          - name: home
+            label: Home
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: skills
+            label: Skills
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: projects
+            label: Projects
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: contact
+            label: Contact
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
 
       - name: hero
         label: Hero Section
@@ -27,7 +77,6 @@ content:
               - name: fa
                 label: Persian
                 type: string
-
           - name: role
             label: Role
             type: object
@@ -38,7 +87,6 @@ content:
               - name: fa
                 label: Persian
                 type: string
-
           - name: tagline
             label: Tagline
             type: object
@@ -49,7 +97,6 @@ content:
               - name: fa
                 label: Persian
                 type: string
-
           - name: description
             label: Description
             type: object
@@ -60,6 +107,26 @@ content:
               - name: fa
                 label: Persian
                 type: text
+          - name: projectsButton
+            label: Projects Button
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: contactButton
+            label: Contact Button
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
 
       - name: skills
         label: Skills
@@ -135,6 +202,51 @@ content:
             type: string
             list: true
 
+      - name: labels
+        label: Project Labels
+        type: object
+        fields:
+          - name: overview
+            label: Overview
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: features
+            label: Features
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: tools
+            label: Tools
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+          - name: back
+            label: Back Button
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fa
+                label: Persian
+                type: string
+
       - name: contact
         label: Contact
         type: object
@@ -169,3 +281,14 @@ content:
               - name: fa
                 label: Persian
                 type: string
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: fa
+            label: Persian
+            type: string
