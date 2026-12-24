@@ -1,4 +1,3 @@
-
 media:
   input: uploads
   output: /uploads
@@ -141,6 +140,9 @@ content:
           - name: id
             label: Project ID
             type: string
+          - name: image
+            label: Project Image
+            type: image
           - name: title
             label: Title
             type: object
